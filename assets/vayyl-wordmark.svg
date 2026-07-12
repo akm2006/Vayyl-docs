@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 128" role="img" aria-labelledby="title desc">
-  <title id="title">Vayyl</title>
-  <desc id="desc">Vayyl wordmark</desc>
-  <rect width="128" height="128" rx="28" fill="#262321"/>
-  <path d="M27 35h24l14 23 14-23h24L76 78v19H54V78L27 35Z" fill="#F46F73"/>
-  <text x="158" y="87" fill="#262321" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="72" font-weight="560" letter-spacing="3">vayyl</text>
-</svg>

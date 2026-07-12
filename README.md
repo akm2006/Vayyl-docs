@@ -1,6 +1,6 @@
 # Vayyl
 
-![Vayyl](assets/vayyl-wordmark.svg)
+![Vayyl](assets/vayyl-logo.png)
 
 ## The private financial layer for Stellar
 
