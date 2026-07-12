@@ -1,44 +1,56 @@
 # Roadmap
 
-## 1. Public vault
+The roadmap is ordered by dependency. Higher layers become credible only after the private-balance core is complete.
 
-* Self-service shielded-identity enrollment
-* Dynamic ASP membership paths
-* Real 1 XLM deposit, backup, restore, and relayed withdrawal
-* Clear transaction receipts and failure recovery
+## Foundation · available
 
-## 2. Private transfers
+* Soroban Groth16 verification through native BN254 operations
+* Poseidon2 commitments and single-use nullifiers
+* XLM pool with real asset settlement
+* browser proof generation in a Web Worker
+* encrypted note backup and restore
+* relayed proof submission
+* association-set enrollment and membership proofs
 
-* Integrate two-input, two-output proof generation
-* Enforce private balance conservation
-* Add recipient note discovery and private change
-* Expand nullifier and concurrency testing
+## Private balance · next
 
-## 3. Variable private balances
+* variable-value two-input/two-output transaction circuit
+* private recipient and change notes
+* encrypted output discovery
+* deterministic shielded wallet recovery
+* note selection, fees, and concurrent-spend handling
+* pool contract upgrade for atomic private transfers
 
-* Private-value note commitments
-* Split, merge, and partial-withdrawal circuits
-* Wallet note selection and recovery
-* Standard-denomination and liquidity analysis
+**Outcome:** users can shield once, send arbitrary values privately, receive privately, and partially settle without spending a note whole.
 
-## 4. Settlement network
+## Network quality
 
-* Multiple relayers and provider selection
-* Batched submissions and metadata-resistance testing
-* Policy-bound association sets and optional view-key design
-* USDC and approved Stellar assets
+* multiple relayers and indexer providers
+* fee quotes and submission failover
+* privacy-aware batching and timing analysis
+* scoped viewing capabilities
+* configurable association-set providers
+* initial approved issued asset beyond XLM
 
-## 5. Broader Vayyl applications
+**Outcome:** the private balance becomes resilient enough for independent wallet and application integrations.
 
-* Proof-bound private positions
-* Conditional and hidden-order settlement
-* Liquidation and health attestations
-* Agent-authorized rewards and settlements
+## Private applications
 
-## 6. Production release
+* proof-bound position open, health, close, and liquidation
+* hidden-order commitment and trigger settlement
+* application payout and agent-settlement adapters
+* atomic return of application value into private notes
+* oracle and keeper hardening
 
-* Reproducible circuit builds and trusted-setup provenance
-* Independent circuit and contract audits
-* Adversarial economic testing
-* Monitoring, incident response, and upgrade governance
-* Staged Mainnet deployment with explicit limits
+**Outcome:** users can do useful financial work without repeatedly crossing the public boundary.
+
+## Production release
+
+* protocol and wallet specifications
+* reproducible builds and setup provenance
+* independent audits for each circuit and adapter
+* staged Mainnet pools with value limits
+* monitoring, governance, incident response, and bug bounty
+* integration SDK and reference wallet components
+
+Roadmap order may change after circuit review, privacy measurement, and partner requirements. A repository module alone does not advance a capability to “available.”

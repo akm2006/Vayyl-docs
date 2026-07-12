@@ -1,41 +1,26 @@
 # Privacy Model
 
-Vayyl uses a UTXO-style note model inside a Soroban pool. A note contains a private amount, shielded key material, and randomness. The ledger stores only its commitment.
+Vayyl uses a shielded UTXO model: value is represented by notes, notes are represented publicly by commitments, and spent notes are represented by nullifiers.
 
-## Core objects
+| Object | Public role | Private data |
+| --- | --- | --- |
+| Note commitment | Adds value to the commitment tree | Asset, value, owner key and randomness |
+| Merkle root | Commits to the accepted note set | The wallet's witness path |
+| Nullifier | Prevents a second spend | Which commitment produced it |
+| Output ciphertext | Lets the recipient discover a note | Decrypted note contents |
+| ZK proof | Proves transaction rules | Input notes, keys and paths |
 
-**Commitment**  
-A Poseidon2 hash representing a note without publishing its opening.
+## Privacy properties by action
 
-**Merkle root**  
-A compact commitment to the ordered set of notes accepted by the pool.
+| Action | Intended hidden data | Necessarily public data |
+| --- | --- | --- |
+| Shield | New note owner and opening | Source, asset, amount, pool, time |
+| Private transfer | Sender, recipient, internal values and change | Nullifiers, commitments, relayer, time |
+| Private application action | Private inputs and protected state | Adapter call and declared public outputs |
+| Unshield | Input note and original depositor | Asset, withdrawal amount, recipient, relayer, time |
 
-**Nullifier**  
-A deterministic value revealed when a note is spent. The contract rejects a repeated nullifier, preventing double-spending without publishing the note itself.
+## Privacy is a system property
 
-**Association set**  
-A Merkle tree of approved shielded identities. A deposit proof establishes membership without publishing the private witness path.
+A valid proof does not automatically create practical anonymity. Unlinkability also depends on the number and diversity of users, how long funds remain shielded, amount patterns, timing, relayer behavior, wallet network privacy, and whether output ciphertext can be distinguished.
 
-**Groth16 proof**  
-A compact proof generated in the browser and verified by a Soroban contract using Stellar's native BN254 operations.
-
-## Current privacy boundary
-
-| Hidden from the public proof | Public on Stellar |
-| --- | --- |
-| Note secret and randomness | Deposit source account |
-| Merkle witness path | Pool contract interaction |
-| Which eligible commitment is spent | Fixed 1 XLM denomination |
-| Wallet-derived shielded key | Withdrawal recipient and timing |
-
-The relayer separates the withdrawal submitter from the user's connected wallet, but it does not hide the public recipient or settlement amount.
-
-## Why the anonymity set matters
-
-Zero-knowledge prevents the proof from naming its input commitment. Practical unlinkability also depends on multiple independent notes, non-unique denominations, and enough time between deposits and withdrawals. Cryptography cannot compensate for a pool with one user or a uniquely identifiable amount.
-
-This model follows established privacy-pool ideas and Stellar's published privacy direction:
-
-* [Privacy on Stellar](https://developers.stellar.org/docs/build/apps/privacy)
-* [Stellar Private Payments reference implementation](https://github.com/NethermindEth/stellar-private-payments)
-* [Privacy Pools paper](https://privacypools.com/whitepaper.pdf)
+Vayyl therefore treats pool activity and wallet behavior as part of the protocol design, not as marketing metrics added after the cryptography.
